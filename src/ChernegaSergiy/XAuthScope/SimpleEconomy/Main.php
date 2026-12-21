@@ -19,14 +19,65 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\XAuthScope\SimpleEconomy;
 
-use pocketmine\plugin\PluginBase;
+use AxolotlBucketLabs\SimpleEconomy\Main as SimpleEconomyPlugin;
+use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Closure;
 
-final class Main extends PluginBase {
+final class Main extends ScopePlugin {
 
-    protected function onEnable(): void {
-        $this->saveDefaultConfig();
-        $scopeConfig = ScopeConfig::fromConfig($this->getConfig());
+    protected function getDefaultScopes(): array {
+        return [
+            "economy" => "economy",
+            "balance" => "economy:balance",
+            "position" => "economy:position",
+        ];
+    }
 
-        $this->getServer()->getPluginManager()->registerEvents(new ScopeListener($scopeConfig), $this);
+    protected function resolveScopes(FetchScopesEvent $event): void {
+        $simpleEconomy = SimpleEconomyPlugin::getInstance();
+        if ($simpleEconomy === null) {
+            return;
+        }
+
+        $username = $event->getUsername();
+        $rank = $simpleEconomy->getPlayerRank($username);
+        if ($rank !== null) {
+            $this->scopes->set($event, "position", $rank);
+        }
+
+        if (!$this->scopes->isRequested($event, "economy") && !$this->scopes->isRequested($event, "balance")) {
+            return;
+        }
+
+        $money = $simpleEconomy->getMoney($username);
+        if ($money !== null) {
+            $this->populateBalance($event, $money, $simpleEconomy, $rank);
+            return;
+        }
+
+        $event->defer(function (Closure $finish) use ($event, $username, $simpleEconomy, $rank): void {
+            $simpleEconomy->getMoneyAsync($username, function (?int $balance) use ($event, $simpleEconomy, $rank, $finish): void {
+                if ($balance !== null) {
+                    $this->populateBalance($event, $balance, $simpleEconomy, $rank);
+                }
+                $finish();
+            });
+        });
+    }
+
+    private function populateBalance(FetchScopesEvent $event, int $balance, SimpleEconomyPlugin $simpleEconomy, ?int $rank): void {
+        if ($this->scopes->isRequested($event, "economy")) {
+            $this->scopes->set($event, "economy", [
+                "balance" => $balance,
+                "formatted" => $simpleEconomy->formatMoney($balance),
+                "position" => $rank,
+                "currency" => [
+                    "symbol" => $simpleEconomy->getFormatter()->getSymbol(),
+                ],
+            ]);
+        }
+
+        $this->scopes->set($event, "balance", $balance);
     }
 }
