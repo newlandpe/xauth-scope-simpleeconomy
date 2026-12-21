@@ -1,5 +1,7 @@
 # XAuthSimpleEconomy
 
+[![Build](https://github.com/xauth-ecosystem/xauth-scope-simpleeconomy/actions/workflows/build.yml/badge.svg)](https://github.com/xauth-ecosystem/xauth-scope-simpleeconomy/actions/workflows/build.yml)
+
 A PocketMine-MP 5 and Axolotl-PM bridge plugin that exposes [SimpleEconomy](https://github.com/AxolotlBucketLabs/SimpleEconomy) player balances, formatted currency amounts, and leaderboard positions to [xauthd](https://github.com/xauth-ecosystem/xauthd) OAuth2 `GET /user` responses through the [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) Plugin Scope Provider API (`FetchScopesEvent`).
 
 Supports both online players (served synchronously via `getMoney()`) and offline players (fetched asynchronously via a single shared `getMoneyAsync()` call per event). Leaderboard positions are read synchronously from the in-memory balance cache via `getPlayerRank()`.
