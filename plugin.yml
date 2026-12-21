@@ -1,0 +1,10 @@
+name: XAuthSimpleEconomy
+version: 1.0.0
+api: 5.0.0
+main: ChernegaSergiy\XAuthScope\SimpleEconomy\Main
+author: ChernegaSergiy
+website: https://github.com/xauth-ecosystem/xauth-scope-simpleeconomy
+description: XAuth Plugin Scope Provider bridge for SimpleEconomy
+depend:
+  - XAuth
+  - SimpleEconomy
