@@ -25,11 +25,11 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\XAuthScope\SimpleEconomy;
+namespace Newlandpe\XAuthScope\SimpleEconomy;
 
 use AxolotlBucketLabs\SimpleEconomy\Main as SimpleEconomyPlugin;
-use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
-use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Newlandpe\XAuth\Presentation\Scope\ScopePlugin;
+use Newlandpe\XAuth\Domain\Event\FetchScopesEvent;
 use Closure;
 
 final class Main extends ScopePlugin {
