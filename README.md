@@ -42,6 +42,8 @@ scopes:
 
 ## Installation
 
+Install the SimpleEconomy scope extension on your server by following these steps:
+
 1. Ensure `XAuth` and `SimpleEconomy` are installed on your server.
 2. Place `XAuthSimpleEconomy.phar` into your `plugins/` directory.
 3. Restart the server and adjust `plugin_data/XAuthSimpleEconomy/config.yml` if needed.
