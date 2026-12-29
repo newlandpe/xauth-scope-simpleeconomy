@@ -1,6 +1,4 @@
-# <img src=".github/logo.png" align="right" width="128" alt="XAuth logo">XAuthSimpleEconomy
-
-[![Build](https://github.com/newlandpe/xauth-scope-simpleeconomy/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-simpleeconomy/actions/workflows/build.yml)
+# <img src=".github/logo.png" align="right" width="128" alt="XAuth logo">XAuthSimpleEconomy [![Build](https://github.com/newlandpe/xauth-scope-simpleeconomy/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-simpleeconomy/actions/workflows/build.yml)
 
 A PocketMine-MP 5 and Axolotl-PM bridge plugin that exposes [SimpleEconomy](https://github.com/AxolotlBucketLabs/SimpleEconomy) player balances, formatted currency amounts, and leaderboard positions to [xauthd](https://github.com/newlandpe/xauthd) OAuth2 `GET /user` responses through the [XAuth](https://github.com/newlandpe/xauth-pmmp) Plugin Scope Provider API (`FetchScopesEvent`).
 
