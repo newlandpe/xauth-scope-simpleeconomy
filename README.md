@@ -1,3 +1,5 @@
+<img src=".github/logo.png" align="right" width="128" alt="XAuth logo">
+
 # XAuthSimpleEconomy
 
 [![Build](https://github.com/newlandpe/xauth-scope-simpleeconomy/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/xauth-scope-simpleeconomy/actions/workflows/build.yml)
